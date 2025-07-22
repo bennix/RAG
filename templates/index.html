@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG 智能问答系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>RAG 智能问答系统</h1>
+        
+        <!-- 模型选择区域 -->
+        <div class="section">
+            <h2>模型设置</h2>
+            <select id="modelSelect">
+                <option value="">选择模型...</option>
+                {% for model in available_models %}
+                <option value="{{ model }}">{{ model }}</option>
+                {% endfor %}
+            </select>
+            <span id="modelStatus" class="status"></span>
+        </div>
+
+        <!-- 文件上传区域 -->
+        <div class="section">
+            <h2>文档管理</h2>
+            <div class="upload-area">
+                <input type="file" id="fileInput" multiple accept=".txt,.pdf,.docx,.md">
+                <button onclick="uploadFiles()">上传文档</button>
+                <div id="uploadStatus" class="status"></div>
+            </div>
+            
+            <!-- 文件列表 -->
+            <div id="fileList" class="file-list">
+                <h3>已上传的文档</h3>
+                <div id="documentsContainer"></div>
+            </div>
+        </div>
+
+        <!-- 问答区域 -->
+        <div class="section">
+            <h2>智能问答</h2>
+            <div class="chat-container">
+                <div id="chatHistory" class="chat-history"></div>
+                <div class="input-area">
+                    <input type="text" id="questionInput" placeholder="输入您的问题..." onkeypress="handleKeyPress(event)">
+                    <button onclick="askQuestion()">提问</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 系统状态 -->
+        <div class="section">
+            <h2>系统状态</h2>
+            <div id="systemStatus" class="system-status">
+                <p>向量数据库: <span id="vectorStats">加载中...</span></p>
+                <p>已处理文档: <span id="processedDocs">0</span> 个</p>
+            </div>
+            
+            <!-- 清除功能 -->
+            <div class="clear-controls">
+                <h3>数据清除</h3>
+                <div class="clear-buttons">
+                    <button onclick="clearChatHistory()" class="clear-btn chat-clear">清除对话记录</button>
+                    <button onclick="clearVectorDatabase()" class="clear-btn vector-clear">清除向量数据库</button>
+                    <button onclick="clearAllFiles()" class="clear-btn files-clear">清除所有文件</button>
+                    <button onclick="clearAllData()" class="clear-btn danger-clear">清除所有数据</button>
+                </div>
+                <div id="clearStatus" class="status"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Markdown 渲染库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@5.1.1/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
