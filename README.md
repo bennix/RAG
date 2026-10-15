@@ -1,5 +1,10 @@
 # RAG 智能问答系统
 
+> **License / 许可:** Original code authored by bennix: **GPL-3.0-only**.
+> Upstream and third-party material retain their original terms and notices.
+> See [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md) for the current licensing scope.
+
+
 基于 Python Flask + Ollama 的本地 RAG (Retrieval-Augmented Generation) 智能问答系统。
 
 ## 功能特性
